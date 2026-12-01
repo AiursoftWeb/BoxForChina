@@ -53,7 +53,7 @@ services:
       - GlobalSettings__EmbeddingModel=bge-m3:latest
       - GlobalSettings__EmbeddingApiToken={{OLLAMA_GATEWAY_API_KEY}}
       - Logging__Clickhouse__Enabled=true
-      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=WeChatExamProdLogs
     networks:
       - proxy_app
