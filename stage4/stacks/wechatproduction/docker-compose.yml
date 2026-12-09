@@ -47,6 +47,7 @@ services:
       - AppSettings__Wechat__Payment__PaymentNotifyUrl=https://api.yuefuxuetang.com/api/payment/notify
       - OpenAI__CompletionApiUrl=https://ollama.aiursoft.com/api/chat
       - OpenAI__Model=aiursoft-instruct:latest
+      - OpenAI__BackgroundModel=aiursoft-background-jobs:latest
       - OpenAI__Token={{OLLAMA_GATEWAY_API_KEY}}
       - GlobalSettings__EnableEmbeddingBasedSearch=true
       - GlobalSettings__EmbeddingOllamaInstance=https://ollama.aiursoft.com
