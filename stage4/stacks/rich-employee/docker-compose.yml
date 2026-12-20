@@ -8,7 +8,6 @@ services:
     volumes:
       - richemployeecenter-aspnet:/data/.aspnet/
       - richemployeecenter-files:/data/files
-      - richemployeecenter-context:/export
     environment:
       - ConnectionStrings__DefaultConnection=Server=db;Database=mth;Uid=mth;Pwd=<mth_password>;
       - ConnectionStrings__DbType=MySql
@@ -20,11 +19,10 @@ services:
       - AppSettings__OCR__Enabled=true
       - AppSettings__OCR__Endpoint=https://ocr.aiursoft.com/api/ocr/pdf
       - AppSettings__OCR__BearerToken={{RICHEMPLOYEE_OCR_BEARER_TOKEN}}
-      - AppSettings__ExportPath=/export
-      - AppSettings__Agent__Endpoint=http://agent:8000/ask
       - GlobalSettings__OpenAiAgentInstance=https://ollama.aiursoft.com/v1/chat/completions
       - GlobalSettings__OpenAiAgentModel=aiursoft-instruct:latest
       - GlobalSettings__OpenAiAgentApiToken={{RICHEMPLOYEE_AGENT_KEY}}
+      - GlobalSettings__OpenAiBackgroundModel=aiursoft-background-jobs:latest
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=EmployeeCenterLogs
@@ -32,30 +30,6 @@ services:
       - proxy_app
       - internal
       - clickhouse_net
-      - agent
-    stop_grace_period: 20s
-    deploy:
-      labels:
-        shepherd.autoupdate: "true"
-      resources:
-        limits:
-          cpus: "2.0"
-          memory: 2G
-      update_config:
-        order: start-first
-        delay: 5s
-
-  agent:
-    image: hub.aiursoft.cn/aiursoft/folderagent:latest
-    volumes:
-      - richemployeecenter-context:/import:ro
-    environment:
-      - ANTHROPIC_API_KEY={{RICHEMPLOYEE_AGENT_KEY}}
-      - ANTHROPIC_BASE_URL=https://ollama.aiursoft.com
-      - CLAUDE_MODEL=aiursoft-super:latest
-      - PROVIDER=claude
-    networks:
-      - agent
     stop_grace_period: 20s
     deploy:
       labels:
@@ -105,12 +79,6 @@ volumes:
       type: none
       o: bind
       device: /swarm-vol/richemployeecenter-data/aspnet
-  richemployeecenter-context:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /swarm-vol/richemployeecenter-data/context
   richemployeecenter-db:
     driver: local
     driver_opts:
@@ -124,6 +92,4 @@ networks:
   clickhouse_net:
     external: true
   internal:
-    driver: overlay
-  agent:
     driver: overlay
