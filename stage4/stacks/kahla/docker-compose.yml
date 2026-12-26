@@ -13,6 +13,7 @@ services:
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - AppSettings__AuthProvider=OIDC
+      - AppSettings__PersistsSignIn=true
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/kahla
       - AppSettings__OIDC__ClientId={{KAHLA_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{KAHLA_CLIENT_SECRET}}
@@ -23,7 +24,7 @@ services:
       - proxy_app
       - internal
       - clickhouse_net
-    stop_grace_period: 20s
+    stop_grace_period: 60s
     deploy:
       labels:
         shepherd.autoupdate: "true"
@@ -32,8 +33,8 @@ services:
           cpus: "2.0"
           memory: 2G
       update_config:
-        order: start-first
-        delay: 5s
+        order: stop-first
+        delay: 60s
 
   db:
     image: hub.aiursoft.cn/mysql:9.7.0
