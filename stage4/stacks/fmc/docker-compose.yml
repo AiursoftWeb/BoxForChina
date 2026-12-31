@@ -16,6 +16,7 @@ services:
       - AppSettings__OIDC__Authority=https://auth.aiursoft.com/application/o/fmc
       - AppSettings__OIDC__ClientId={{FMC_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{FMC_CLIENT_SECRET}}
+      - GlobalSettings__OpenAiAgentApiToken={{FMC_OLLAMA_API_TOKEN}}
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=FMCLogs
